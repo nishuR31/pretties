@@ -10,7 +10,7 @@ export const filePath = ({ file }: { file: fileType }): string => {
   } else if (rcs.has(file)) {
     name = "rc";
   } else {
-    return "Invalid file type, for valid types: prettierrc, prettierignore, rc, ig";
+    return "Invalid file flag, valid file flags: prettierrc, prettierignore, rc, ig";
   }
   return `${process.cwd()}/.prettier${name}`;
 };

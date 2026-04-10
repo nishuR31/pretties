@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import makeFile from "./utils/makeFile";
 import { validOptions } from "./utils/validOptions";
 import { github, help, prettierrc, prettierignore } from "./utils/prettier";
@@ -11,20 +13,23 @@ const index = async () => {
   let flag = argsOptions.toString();
 
   if (!validOptions.includes(flag)) {
-    return `\nInvalid flag passed.\nPlease check -h or --help flag for help`;
+    console.log(
+      `\nInvalid flag passed.\nPlease check -h or --help flag for help`,
+    );
+    return;
   }
 
   switch (flag) {
     case "-rc":
-      return await makeFile(prettierrc, "rc");
+      return await makeFile("rc", prettierrc);
     case "-ig":
-      return await makeFile(prettierignore, "ig");
+      return await makeFile("ig", prettierignore);
     case "-git":
       return github;
     case "-all":
       return await Promise.all([
-        makeFile(prettierrc, "rc"),
-        makeFile(prettierignore, "ig"),
+        makeFile("rc", prettierrc),
+        makeFile("ig", prettierignore),
       ]);
     case "--help":
     case "-h":
@@ -39,4 +44,9 @@ const index = async () => {
   }
 };
 
-console.log(await index());
+const result = await index();
+if (result !== undefined && result !== null) {
+  console.log(result);
+} else {
+  console.log("Pretties: Operation completed.");
+}

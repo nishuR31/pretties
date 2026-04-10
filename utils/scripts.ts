@@ -14,5 +14,3 @@ export default async function scriptFile() {
     return `Error: ${e}`;
   }
 }
-
-console.log(await scriptFile());
