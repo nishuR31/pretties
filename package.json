@@ -1,6 +1,12 @@
 {
   "name": "pretties",
   "version": "1.0.0",
+  "files": [
+    "index.ts",
+    "index.js",
+    "utils",
+    "constants.ts"
+  ],
   "description": "A prettier file generator",
   "keywords": [
     "prettier",

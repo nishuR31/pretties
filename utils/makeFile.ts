@@ -7,7 +7,7 @@ export default async function makeFile(mode: string, data: string | any) {
     if (path.startsWith("Invalid file flag")) {
       return path;
     }
-    // await fs.writeFile(path, JSON.stringify(data));
+    // Write string templates as plain text, not as JSON
     if (typeof data === "string") {
       await fs.writeFile(path, data); // write as plain text
     } else {
