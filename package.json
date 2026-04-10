@@ -1,0 +1,30 @@
+{
+  "name": "pretties",
+  "version": "1.0.0",
+  "description": "A prettier file generator",
+  "keywords": [
+    "prettier",
+    "prettierrc",
+    "prettierignore"
+  ],
+  "homepage": "https://github.com/nishur31/pretties#readme",
+  "bugs": {
+    "url": "https://github.com/nishur31/pretties/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nishur31/pretties.git"
+  },
+  "license": "ISC",
+  "author": "nishur31",
+  "type": "module",
+  "main": "index.ts",
+  "bin": {
+    "pretties": "./index.js"
+  },
+  "scripts": {
+    "build": "bun build ./index.ts --outdir ./ --target node",
+    "start": "bun run ./index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
