@@ -1,5 +1,10 @@
 import { VERSION } from "../contants";
 
+const envMap: Record<string, string> = {
+  bun: "bunx",
+  node: "npx",
+};
+
 export const help = `
 This is Pretties - a Prettier generator
 Ver: ${VERSION}
@@ -29,11 +34,9 @@ export const prettierrc = `{
   "quoteProps": "as-needed",
   "htmlWhitespaceSensitivity": "css",
   "embeddedLanguageFormatting": "auto",
-  // "requirePragma": false, // rarely needed, uncomment to require pragma at top of files
-  // "insertPragma": false, // rarely needed, uncomment to insert pragma at top of files
-  // "vueIndentScriptAndStyle": false, // rarely needed, for Vue projects
-  // "rangeStart": 0, // rarely needed, uncomment to format only part of a file
-  // "rangeEnd": null, // rarely needed, uncomment to format only part of a file
+  "requirePragma": false,
+  "insertPragma": false,
+  "vueIndentScriptAndStyle": false
 }`;
 
 export const prettierignore = `node_modules
@@ -87,31 +90,31 @@ Icon?
 # apps/*/build
 
 # Uncomment to ignore all test files
-# **/*.test.js
-# **/*.spec.ts
-# **/__snapshots__/
-# **/__tests__/
+**/*.test.js
+**/*.spec.ts
+**/__snapshots__/
+**/__tests__/
 
 # Uncomment for rarely used patterns
-# .eslintcache
-# .nyc_output
-# .sass-cache
-# .cache-loader
-# jspm_packages/
-# typings/
-# bower_components/
-# .pnp
-# .pnp.js
-# .yarn-integrity
-# .yarn-metadata.json
-# .yarnclean
-# .yarnrc.yml
-# .yarn/
+.eslintcache
+.nyc_output
+.sass-cache
+.cache-loader
+jspm_packages/
+typings/
+bower_components/
+.pnp
+.pnp.js
+.yarn-integrity
+.yarn-metadata.json
+.yarnclean
+.yarnrc.yml
+.yarn/
 `;
 
 export { GITHUB as github, VERSION as version } from "../contants";
 
-export const script = {
-  format: "prettier --write .",
-  "format:check": "prettier --check .",
-};
+export const script = (env: string) => ({
+  format: `${envMap[env]} prettier --write .`,
+  "format:check": `${envMap[env]} prettier --check .`,
+});
