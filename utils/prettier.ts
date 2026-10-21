@@ -1,4 +1,4 @@
-import { VERSION } from "../contants";
+import { VERSION } from "../constants";
 
 const envMap: Record<string, string> = {
   bun: "bunx",
@@ -16,7 +16,7 @@ npx|bun pretties [option]
 -all                 generates both .prettierrc and .prettierignore
 --help -h            displays this help
 -v --version         shows version
---script             adds scripts for prettier
+-s, --script       adds scripts for prettier
 `;
 
 export const prettierrc = `{
@@ -36,7 +36,17 @@ export const prettierrc = `{
   "embeddedLanguageFormatting": "auto",
   "requirePragma": false,
   "insertPragma": false,
-  "vueIndentScriptAndStyle": false
+  "vueIndentScriptAndStyle": false,
+  // "bracketSameLine": false,
+  // "singleAttributePerLine": false,
+  // "objectWrap": "preserve",
+  // "experimentalOperatorPosition": "end",
+  // "experimentalTernaries": true,
+  // "noBracketSpacing": false,
+  // "singleQuote": false,
+  // "tabWidth": 2,
+  // "trailingComma": "all",
+  // "useTabs": false
 }`;
 
 export const prettierignore = `node_modules
@@ -112,7 +122,7 @@ bower_components/
 .yarn/
 `;
 
-export { GITHUB as github, VERSION as version } from "../contants";
+export { GITHUB as github, VERSION as version } from "../constants";
 
 export const script = (env: string) => ({
   format: `${envMap[env]} prettier --write .`,

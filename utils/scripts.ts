@@ -1,17 +1,15 @@
 import fs from "node:fs/promises";
 import { script } from "./prettier";
 
-
-
-export default async function scriptFile(env:string) {
+export default async function scriptFile(env: string): Promise<string> {
   try {
-    let path = process.cwd() + "/package.json";
-    let exists = await fs.readFile(path, "utf-8");
-    let data = JSON.parse(exists);
-    let scripts = data.scripts;
-    let prettierScripts=JSON.parse(JSON.stringify(script(env)));
+    const path = `${process.cwd()}/package.json`;
+    const exists = await fs.readFile(path, "utf-8");
+    const data = JSON.parse(exists) as { scripts?: Record<string, string> };
+    const scripts = data.scripts ?? {};
+    const prettierScripts = script(env);
     data.scripts = { ...scripts, ...prettierScripts };
-    fs.writeFile(path, JSON.stringify(data, null, 2));
+    await fs.writeFile(path, JSON.stringify(data, null, 2) + "\n");
     return `Added required scripts for ${env}`;
   } catch (e) {
     return `Error: ${e}`;

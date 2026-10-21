@@ -51,7 +51,7 @@ pretties -v
 | `-git`            | Shows the project GitHub repo                     |
 | `--help`, `-h`    | Displays help message                             |
 | `-v`, `--version` | Shows version info                                |
-| `--script`        | Adds recommended Prettier scripts to package.json |
+| `-s`, `--script`  | Adds recommended Prettier scripts to package.json |
 
 ## Generated .prettierrc Example
 

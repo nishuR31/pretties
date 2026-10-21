@@ -1,21 +1,27 @@
 import fs from "node:fs/promises";
-import { filePath, fileType } from "./filePath";
+import { filePath } from "./filePath";
 
-export default async function makeFile(mode: string, data: string | any) {
+export default async function makeFile(
+  mode: string,
+  data: string | Record<string, unknown>,
+): Promise<string> {
+  let path: string;
   try {
-    let path = filePath({ file: mode as fileType });
-    if (path.startsWith("Invalid file flag")) {
-      return path;
-    }
-    // Write string templates as plain text, not as JSON
-    if (typeof data === "string") {
-      await fs.writeFile(path, data); // write as plain text
-    } else {
-      await fs.writeFile(path, JSON.stringify(data, null, 2));
-    }
+    path = filePath({ file: mode as "prettierrc" | "prettierignore" | "rc" | "ig" });
+  } catch {
+    return "Invalid file flag, valid file flags: prettierrc, prettierignore, rc, ig";
+  }
+
+  if (path.startsWith("Invalid file flag")) {
+    return path;
+  }
+
+  try {
+    const content = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+    await fs.writeFile(path, content + (typeof data === "string" ? "" : "\n"));
     return `File written to ${path}`;
   } catch (e) {
-    console.log(e);
+    console.error(e);
     return `Error: ${e}`;
   }
 }
